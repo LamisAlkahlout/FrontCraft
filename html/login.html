@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link rel="stylesheet" href="../css/stylelogin.css">
+</head>
+
+<body>
+    <header>
+        <img src="../images/ArtHub.logo.png" alt="ArtHub Logo">
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./subscribe.html">Create Account</a>
+            <a href="./contact.html">Contact Us</a>
+            <a href="./faq.html">FAQ</a>
+            <a href="./login.html" id="loginLink">Login</a>
+            <a href="./logout.html" id="logoutLink" style="display:none;">Logout</a>
+
+
+        </nav>
+    </header>
+    <main class="loginContainer">
+        <h2>Login to Your ArtHub Account</h2>
+
+        <form id="loginForm" onsubmit="return submitLogin(event)">
+
+            <label>Email:</label>
+            <input type="text" id="email" onblur="validateEmailField()">
+            <span id="emailError"></span>
+
+
+            <label>Password:</label>
+            <div class="passwordWrapper">
+                <input type="password" id="password" onblur="validatePasswordField()">
+                <button type="button" onclick="togglePassword()" id="show-hide-btn">Show</button>
+            </div>
+            <span id="passwordError"></span>
+
+
+            <button type="submit" id="loginbutton">Login</button>
+
+        </form>
+
+        <p class="signupLink">
+            Don't have an account? <a href="./subscribe.html">Create one</a>
+        </p>
+
+
+
+
+    </main>
+
+
+
+    <footer>
+        <p>&copy; 2025 ArtHub | All rights reserved.</p>
+    </footer>
+
+
+    <script>
+
+        function togglePassword() {
+            let pass = document.getElementById("password");
+            let btn = document.getElementById("show-hide-btn");
+
+            if (pass.type === "password") {
+                pass.type = "text";
+                btn.innerHTML = "Hide";
+            } else {
+                pass.type = "password";
+                btn.textContent = "Show";
+            }
+        }
+
+        function validateEmailField() {
+            let input = document.getElementById("email");
+            let error = document.getElementById("emailError");
+            let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if (!pattern.test(input.value.trim())) {
+                input.style.border = "2px solid red";
+                error.textContent = "Enter a valid email!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function validatePasswordField() {
+            let input = document.getElementById("password");
+            let error = document.getElementById("passwordError");
+
+            if (input.value.trim().length < 6) {
+                input.style.border = "2px solid red";
+                error.textContent = "Password must be at least 6 characters!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function submitLogin(event) {
+            event.preventDefault();
+
+            let emailValid = validateEmailField();
+            let passValid = validatePasswordField();
+
+            if (!emailValid || !passValid) {
+                return false;
+            }
+
+            localStorage.setItem("isLoggedIn", "true");
+            window.location.href = "./gallery.html";
+            return true;
+        }
+
+    </script>
+
+    <script>
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        const loginLink = document.getElementById("loginLink");
+        const logoutLink = document.getElementById("logoutLink");
+
+        if (isLoggedIn === "true") {
+            loginLink.style.display = "none";
+            logoutLink.style.display = "inline-block";
+        } else {
+            loginLink.style.display = "inline-block";
+            logoutLink.style.display = "none";
+        }
+    </script>
+
+
+
+
+
+
+</body>
+
+</html>

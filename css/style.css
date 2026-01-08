@@ -1,0 +1,160 @@
+
+/*Lamis Alkahlout 60314083*/
+
+html{
+    width: 100%;
+    height: 100%;
+    
+}
+body {
+    min-width: 800px;
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: white;
+    color: #333;
+
+}
+
+
+header {
+    background-color: #ffc83d;
+   
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 40px;
+    border-radius: 5px;
+}
+
+header img {
+    width: 130px;
+    height: auto;
+}
+
+nav a {
+    color: #000;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+
+}
+
+nav a:hover {
+    color: #f48fb1;
+}
+
+
+#intro {
+    text-align: center;
+    padding: 60px 20px;
+    
+    margin-top: 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+#intro h1 {
+    color: #f48fb1;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    
+
+    
+}
+
+#intro p {
+    font-size: 1.5em;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+#featured {
+    padding: 50px 30px;
+    background-color: #faf1eb;
+    border-radius: 5px;
+    
+}
+
+#featured h2 {
+    text-align: center;
+    color: #f48fb1;
+    font-size: 2em;
+    margin-bottom: 30px;
+    
+}
+
+.art-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+   
+}
+
+
+.art {
+    text-align: center;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 10px;
+
+}
+.art img:hover {
+  transform: scale(1.02);
+  transition: 0.25s ease;
+  cursor: pointer;
+}
+
+
+.art img {
+    width: 100%;
+    border-radius: 8px;
+    height: 400px;
+}
+
+.art p {
+    font-size: 1em;
+    color: #555;
+}
+
+
+#testimonials {
+     background-color: #faf1eb;
+
+    padding: 50px 20px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#testimonials h2 {
+     color: #f48fb1;
+    margin-bottom: 25px;
+}
+
+blockquote {
+    background: #fff;
+    border-left: 5px solid #ffc83d;
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 600px;
+    border-radius: 8px;
+    font-style: italic;
+
+}
+
+
+
+
+footer {
+    background-color: #ffc83d;
+    text-align: center;
+    padding: 15px 0;
+    color: #000;
+    font-weight: 600;
+     margin-top: 50px;
+
+}

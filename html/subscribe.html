@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>subscribe</title>
+    <link rel="stylesheet" href="../css/style3.css">
+
+
+</head>
+
+<body>
+    <header>
+        <img src="../images/ArtHub.logo.png" alt="ArtHub Logo">
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./subscribe.html">Create Account</a>
+            <a href="./contact.html">Contact Us</a>
+            <a href="./faq.html">FAQ</a>
+            <a href="./login.html" id="loginLink">Login</a>
+            <a href="./logout.html" id="logoutLink" style="display:none;">Logout</a>
+        </nav>
+    </header>
+
+
+    <main>
+        <h2>Create Your ArtHub Account</h2>
+        <form id="subscribeForm" action="https://sit.udst.edu.qa/processform.php" method="post">
+
+            <fieldset>
+                <legend>User Information</legend>
+
+                <label>Full Name:</label>
+                <input type="text" id="fullname" name="fullname" onblur="validateFullName()">
+                <span id="fullnameError" class="error"></span>
+
+
+                <label>Username:</label>
+                <input type="text" id="username" name="username" onblur="validateUsername()">
+                <span id="usernameError" class="error"></span>
+
+
+
+                <label>Password:</label>
+                <input type="password" id="password" name="password" onblur="validatePasswordField()">
+                <span id="passwordError" class="error"></span>
+
+                <label>Confirm Password:</label>
+                <input type="password" id="confirmPassword" id="confirmPassword"
+                    onblur="validateConfirmPasswordField()">
+                <span id="confirmPasswordError" class="error"></span>
+
+
+                <label>Email:</label>
+                <input type="text" id="email" name="email" onblur="validateEmailField()">
+                <span id="emailError" class="error"></span>
+
+
+                <label>Confirm Email:</label>
+                <input type="text" id="confirmEmail" name="confirmEmail" onblur="validateConfirmEmailField()">
+                <span id="confirmEmailError" class="error"></span>
+
+                <label>Phone Number:</label>
+                <input type="text" id="phone" value="+974" name="phone" onblur="validatePhoneField()">
+                <span id="phoneError" class="error"></span>
+
+                <label>Date of Birth:</label>
+                <input type="date" id="dob" name="dob" onblur="validateDOB()">
+                <span id="dobError" class="error"></span>
+
+                <label>Age:</label>
+                <input type="number" id="age" name="age" onblur="validateAgeField()">
+                <span id="ageError" class="error"></span>
+
+            </fieldset>
+
+
+
+
+            <fieldset>
+                <legend>Location Details</legend>
+
+                <label>Building Number:</label>
+                <input type="text" id="building" name="building" onblur="validateBuilding()">
+                <span id="buildingError" class="error"></span>
+
+                <label>Street Name:</label>
+                <input type="text" id="street" name="street" onblur="validateStreet()">
+                <span id="streetError" class="error"></span>
+
+                <label>City:</label>
+                <select id="city" name="city">
+                    <option value="Doha">Doha</option>
+                    <option value="Al Rayyan">Al Rayyan</option>
+                    <option value="Al Wakrah">Al Wakrah</option>
+                    <option value="Lusail">Lusail</option>
+                    <option value="Al Khor">Al Khor</option>
+                </select>
+                <span id="cityError" class="error"></span>
+
+
+                <label>
+                    <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+                    Receive ArtHub newsletter
+                </label>
+
+            </fieldset>
+            <button type="submit" onclick="return checkAll()">Submit</button>
+            <button type="reset">Reset</button>
+
+        </form>
+
+        <p class="loginLink">
+            Already have an account? <a href="./login.html">Log in</a>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ArtHub | All rights reserved.</p>
+    </footer>
+
+    <script>
+        function validateFullName() {
+            let input = document.getElementById("fullname");
+            let error = document.getElementById("fullnameError");
+
+            if (input.value.trim() === "") {
+                input.style.border = "2px solid red";
+                error.textContent = "Full name is required!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+        function validateUsername() {
+            let input = document.getElementById("username");
+            let error = document.getElementById("usernameError");
+
+            if (input.value.trim() === "") {
+                input.style.border = "2px solid red";
+                error.textContent = "Username is required!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function validatePasswordField() {
+            let input = document.getElementById("password");
+            let error = document.getElementById("passwordError");
+
+            if (input.value.trim().length < 6) {
+                input.style.border = "2px solid red";
+                error.textContent = "Password must be at least 6 characters!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+
+        function validateConfirmPasswordField() {
+            let password = document.getElementById("password").value;
+            let confirm = document.getElementById("confirmPassword");
+            let error = document.getElementById("confirmPasswordError");
+
+            if (confirm.value.trim() === "" || confirm.value !== password) {
+                confirm.style.border = "2px solid red";
+                error.textContent = "Passwords do not match!";
+                error.style.color = "red";
+                return false;
+            } else {
+                confirm.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function validateEmailField() {
+            let input = document.getElementById("email");
+            let error = document.getElementById("emailError");
+            let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if (!pattern.test(input.value.trim())) {
+                input.style.border = "2px solid red";
+                error.textContent = "Enter a valid email!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function validateConfirmEmailField() {
+            let email = document.getElementById("email").value;
+            let confirm = document.getElementById("confirmEmail");
+            let error = document.getElementById("confirmEmailError");
+
+            if (confirm.value.trim() === "" || confirm.value !== email) {
+                confirm.style.border = "2px solid red";
+                error.textContent = "Emails do not match!";
+                error.style.color = "red";
+                return false;
+            } else {
+                confirm.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+
+        function validatePhoneField() {
+            let input = document.getElementById("phone");
+            let error = document.getElementById("phoneError");
+            let pattern = /^\+974\d{8}$/;
+
+            if (!pattern.test(input.value.trim())) {
+                input.style.border = "2px solid red";
+                error.textContent = "Phone must be +974 followed by 8 digits!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function validateDOB() {
+            let input = document.getElementById("dob");
+            let error = document.getElementById("dobError");
+
+            if (input.value === "") {
+                input.style.border = "2px solid red";
+                error.textContent = "Date of birth is required!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function validateAgeField() {
+            let input = document.getElementById("age");
+            let error = document.getElementById("ageError");
+
+            if (input.value.trim() === "") {
+                input.style.border = "2px solid red";
+                error.textContent = "Age is required!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+
+        function validateAgeRange() {
+            let age = parseInt(document.getElementById("age").value);
+            let error = document.getElementById("ageError");
+
+            if (age < 18 || age > 100) {
+                document.getElementById("age").style.border = "2px solid red";
+                error.textContent = "Age must be between 18 and 100!";
+                error.style.color = "red";
+                return false;
+            } else {
+                document.getElementById("age").style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+
+        function calculateAgeFromDOB(dob) {
+            let birthDate = new Date(dob);
+            let today = new Date();
+
+            let age = today.getFullYear() - birthDate.getFullYear();
+            let monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            return age;
+        }
+
+        function validateAgeMatchDOB() {
+            let dob = document.getElementById("dob").value;
+            let realAge = calculateAgeFromDOB(dob);
+            let typedAge = parseInt(document.getElementById("age").value);
+            let error = document.getElementById("ageError");
+
+            if (realAge !== typedAge) {
+                document.getElementById("age").style.border = "2px solid red";
+                error.textContent = "Age does not match date of birth!";
+                error.style.color = "red";
+                return false;
+            } else {
+                document.getElementById("age").style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+
+        function validateBuilding() {
+            let input = document.getElementById("building");
+            let error = document.getElementById("buildingError");
+
+            if (input.value.trim() === "") {
+                input.style.border = "2px solid red";
+                error.textContent = "Building number is required!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+
+        function validateStreet() {
+            let input = document.getElementById("street");
+            let error = document.getElementById("streetError");
+
+            if (input.value.trim() === "") {
+                input.style.border = "2px solid red";
+                error.textContent = "Street name is required!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+
+        function checkAll() {
+
+            if (!validateFullName()) return false;
+            if (!validateUsername()) return false;
+            if (!validatePasswordField()) return false;
+            if (!validateConfirmPasswordField()) return false;
+
+            if (!validateEmailField()) return false;
+            if (!validateConfirmEmailField()) return false;
+
+            if (!validatePhoneField()) return false;
+            if (!validateDOB()) return false;
+            if (!validateAgeField()) return false;
+            if (!validateAgeRange()) return false;
+            if (!validateAgeMatchDOB()) return false;
+
+            if (!validateBuilding()) return false;
+            if (!validateStreet()) return false;
+
+            return true;
+        }
+
+    </script>
+
+    <script>
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        const loginLink = document.getElementById("loginLink");
+        const logoutLink = document.getElementById("logoutLink");
+
+        if (isLoggedIn === "true") {
+            loginLink.style.display = "none";
+            logoutLink.style.display = "inline-block";
+        } else {
+            loginLink.style.display = "inline-block";
+            logoutLink.style.display = "none";
+        }
+    </script>
+
+
+
+
+
+</body>
+
+</html>

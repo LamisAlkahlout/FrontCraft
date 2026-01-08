@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--Lamis Alkahlout 60314083-->
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+    <header>
+        <img src="../images/ArtHub.logo.png" alt="ArtHub Logo">
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./subscribe.html">Create Account</a>
+            <a href="./contact.html">Contact Us</a>
+            <a href="./faq.html">FAQ</a>
+            <a href="./login.html" id="loginLink">Login</a>
+            <a href="./logout.html" id="logoutLink" style="display:none;">Logout</a>
+
+
+
+        </nav>
+    </header>
+
+    <main>
+        <section id="intro">
+            <h1>Welcome to ArtHub</h1>
+            <p>ArtHub is a platform for young artists to showcase their artwork and handmade creations, share
+                creativity, and inspire others around the world.</p>
+        </section>
+        <section id="featured">
+            <h2>Featured Artworks</h2>
+            <div class="art-grid">
+                <div class="art">
+                    <img src="../images/art1.jpeg" alt="Artwork 1">
+                    <p>Colorful Abstract – by A. Artist</p>
+                </div>
+                <div class="art">
+                    <img src="../images/art2.jpeg" alt="Artwork 2">
+                    <p> Dreamy Portrait – by B. Artist</p>
+                </div>
+                <div class="art">
+                    <img src="../images/art3.jpeg" alt="Artwork 3">
+                    <p>Coffee – by C. Artist</p>
+                </div>
+                <div class="art">
+                    <img src="../images/art4.jpeg" alt="Artwork 4">
+                    <p>Soft Blossoms – by D. Artist</p>
+                </div>
+                <div class="art">
+                    <img src="../images/art5.jpeg" alt="Artwork 5">
+                    <p>Ocean Reflections – by E. Artist</p>
+                </div>
+                <div class="art">
+                    <img src="../images/art8.jpeg" alt="Artwork 6">
+                    <p> Reflections – by F. Artist</p>
+                </div>
+            </div>
+        </section>
+        <section id="testimonials">
+            <h2>What Artists Say</h2>
+            <blockquote>
+                <q>ArtHub helped me reach more people and grow my art!</q> – Sarah M.
+            </blockquote>
+            <blockquote>
+                <q>I love how easy it is to share my work here.</q> – Omar K.
+            </blockquote>
+            <blockquote>
+                <q>This platform inspires me to create more every day!</q> – Lina R.
+            </blockquote>
+        </section>
+
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ArtHub | All rights reserved.</p>
+    </footer>
+    <script>
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        const loginLink = document.getElementById("loginLink");
+        const logoutLink = document.getElementById("logoutLink");
+
+        if (isLoggedIn === "true") {
+            loginLink.style.display = "none";
+            logoutLink.style.display = "inline-block";
+        } else {
+            loginLink.style.display = "inline-block";
+            logoutLink.style.display = "none";
+        }
+    </script>
+
+
+
+
+
+</body>
+
+</html>

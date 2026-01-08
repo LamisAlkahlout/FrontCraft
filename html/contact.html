@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="../css/stylecontact.css">
+</head>
+
+<body>
+
+    <header>
+        <img src="../images/ArtHub.logo.png" alt="ArtHub Logo">
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./subscribe.html">Create Account</a>
+            <a href="./contact.html">Contact Us</a>
+            <a href="./faq.html">FAQ</a>
+            <a href="./login.html" id="loginLink">Login</a>
+            <a href="./logout.html" id="logoutLink" style="display:none;">Logout</a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="companyInfo">
+            <h2>Where ArtHub Began</h2>
+            <p>
+                ArtHub is a digital space created for young artists to share their creativity.
+                The platform was born in <strong>Doha, Qatar</strong> — a city full of culture,
+                innovation, and artistic energy. Even though our community is global, Doha is where the idea first came
+                to life.
+            </p>
+        </section>
+
+
+        <section class="mapSection">
+            <h3>Our Creative Roots</h3>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d230886.6290847306!2d51.34718030157455!3d25.28391755207091!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45c534ffdce87f%3A0x44d9319f78cfd4b1!2sDoha!5e0!3m2!1sen!2sqa!4v1763823756419!5m2!1sen!2sqa"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+
+
+        <section class="contactForm">
+            <h3 id="s">Send Us a Message</h3>
+
+            <form action="https://sit.udst.edu.qa/processform.php" method="post" onsubmit="return checkAll()">
+
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="fullname" onblur="ValidateName()">
+                <span id="nameError"></span>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" onblur="ValidateEmail()">
+                <span id="emailError"></span>
+
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" onblur="ValidateMessage()"></textarea>
+                <span id="messageError"></span>
+
+                <p style="font-weight: bold; font-size: large; margin-bottom: 2px;">Preferred Contact Method:</p>
+
+                <label><input type="radio" name="contactPref" id="phonebox" value="phone" onclick="ValidateCheckbox()">
+                    Phone
+                    Call</label>
+                <label><input type="radio" name="contactPref" id="emailbox" value="email" onclick="ValidateCheckbox()">
+                    Email</label>
+                <span id="checkError"></span>
+
+                <button type="submit" onclick="checkAll()">Submit</button>
+                <button type="reset">Reset</button>
+
+
+            </form>
+
+
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ArtHub | All rights reserved.</p>
+    </footer>
+
+    <script>
+        function ValidateName() {
+            let input = document.getElementById("name");
+            let error = document.getElementById("nameError");
+
+            if (input.value.trim() === "") {
+                input.style.border = "2px solid red";
+                error.textContent = "Full name is required!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function ValidateEmail() {
+            let input = document.getElementById("email");
+            let error = document.getElementById("emailError");
+            let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if (!pattern.test(input.value.trim())) {
+                input.style.border = "2px solid red";
+                error.textContent = "Enter a valid email!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function ValidateMessage() {
+            let input = document.getElementById("message");
+            let error = document.getElementById("messageError");
+
+            if (input.value.trim() === "") {
+                input.style.border = "2px solid red";
+                error.textContent = "Message cannot be empty!";
+                error.style.color = "red";
+                return false;
+            } else {
+                input.style.border = "";
+                error.textContent = "";
+                return true;
+            }
+        }
+
+        function ValidateCheckbox() {
+            let phone = document.getElementById("phonebox");
+            let email = document.getElementById("emailbox")
+            let checkError = document.getElementById("checkError");
+
+            if (!phone.checked && !email.checked) {
+                checkError.innerHTML = "You must choose one!";
+                checkError.style.color = "red";
+                return false;
+            } else {
+                checkError.innerHTML = "";
+                return true;
+            }
+        }
+
+        function checkAll() {
+            if (!ValidateName()) return false;
+            if (!ValidateEmail()) return false;
+            if (!ValidateMessage()) return false;
+            if (!ValidateCheckbox()) return false;
+
+            return true;
+        }
+
+
+
+    </script>
+    <script>
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        const loginLink = document.getElementById("loginLink");
+        const logoutLink = document.getElementById("logoutLink");
+
+        if (isLoggedIn === "true") {
+            loginLink.style.display = "none";
+            logoutLink.style.display = "inline-block";
+        } else {
+            loginLink.style.display = "inline-block";
+            logoutLink.style.display = "none";
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
